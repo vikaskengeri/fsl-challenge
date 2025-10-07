@@ -28,6 +28,7 @@ jobs:
       with:
         node-version: ${{ matrix.node-version }}
         cache: 'npm'
+        cache-dependency-path: codebase/rdicidr-0.1.0
     - run: npm ci
     - run: npm run lint
     - run: npm run prettier -- --write
