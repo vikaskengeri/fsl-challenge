@@ -1,21 +1,21 @@
-FROM node:15 as builder
+FROM node:15-alpine AS builder
 
-WORKDIR
+WORKDIR /app
 
-COPY
+COPY package*.json ./
 
-RUN 
+RUN npm ci
 
-COPY
+COPY . .
 
-RUN 
+RUN npm run build
 
-FROM
+FROM node:15-alpine
 
-WORKDIR
+WORKDIR /app
 
-COPY
+COPY --from=builder /app/build ./build
 
-RUN 
+EXPOSE 8080
 
-ENTRYPOINT 
+CMD ["npm", "start"]
